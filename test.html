@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Sounds - Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 8px 0 0 0;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .instruction {
+            background: #ecf2ff;
+            border-left: 4px solid #667eea;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #4c51bf;
+            line-height: 1.6;
+        }
+
+        .test-section {
+            margin-bottom: 40px;
+        }
+
+        .test-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .test-section p {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .test-group {
+            display: grid;
+            gap: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="search"],
+        input[type="url"],
+        input[type="number"],
+        textarea,
+        .contenteditable {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="search"]:focus,
+        input[type="url"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        .contenteditable:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background: #f9fafb;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .contenteditable {
+            background: white;
+            cursor: text;
+            min-height: 80px;
+            padding: 12px;
+            word-wrap: break-word;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            margin-bottom: 12px;
+        }
+
+        .test-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .test-button:active {
+            transform: translateY(0);
+        }
+
+        .status-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 16px;
+            border-radius: 8px;
+            color: #065f46;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .status-box.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            background: #f9fafb;
+            padding: 24px 30px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .emoji {
+            font-size: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎹 Keyboard Sounds Test</h1>
+            <p>Test your keyboard sounds extension here</p>
+        </div>
+
+        <div class="content">
+            <div class="instruction">
+                <strong>🔊 Ready to test?</strong> Start typing in any of the input fields below.
+                You should hear a keyboard sound for each character you type.
+                Make sure the extension is enabled in the popup!
+            </div>
+
+            <div id="statusBox" class="status-box">
+                ✅ Sound detected! The extension is working.
+            </div>
+
+            <!-- Text Input -->
+            <div class="test-section">
+                <h2><span class="emoji">📝</span> Text Input</h2>
+                <p>Basic text input field. Try typing here:</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" placeholder="Type your name...">
+                    </div>
+                    <div class="input-wrapper">
+                        <label class="input-label">Description</label>
+                        <input type="text" placeholder="Type a description...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email & URL -->
+            <div class="test-section">
+                <h2><span class="emoji">✉️</span> Email & URL</h2>
+                <p>Specialized input types. These should also trigger sounds:</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" placeholder="you@example.com">
+                    </div>
+                    <div class="input-wrapper">
+                        <label class="input-label">Website URL</label>
+                        <input type="url" placeholder="https://example.com">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="test-section">
+                <h2><span class="emoji">🔐</span> Password</h2>
+                <p>Password input field:</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Password</label>
+                        <input type="password" placeholder="Type a password...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Number -->
+            <div class="test-section">
+                <h2><span class="emoji">🔍</span> Search & Number</h2>
+                <p>Other input types:</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Search</label>
+                        <input type="search" placeholder="Search something...">
+                    </div>
+                    <div class="input-wrapper">
+                        <label class="input-label">Age (Number)</label>
+                        <input type="number" placeholder="Enter a number..." min="0" max="150">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="test-section">
+                <h2><span class="emoji">📄</span> Text Area</h2>
+                <p>Multi-line text area. Great for longer text:</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Message</label>
+                        <textarea placeholder="Type a longer message here... sounds should play for each character!"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenteditable -->
+            <div class="test-section">
+                <h2><span class="emoji">✍️</span> Content Editable</h2>
+                <p>Editable content area (like Google Docs):</p>
+                <div class="test-group">
+                    <div class="input-wrapper">
+                        <label class="input-label">Rich Text Area</label>
+                        <div class="contenteditable" contenteditable="true" placeholder="Click here and start typing..."></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Button -->
+            <div class="test-section">
+                <h2><span class="emoji">🎵</span> Quick Test</h2>
+                <p>Click the button below to test the sound immediately:</p>
+                <button class="test-button" onclick="testSound()">▶ Play Test Sound</button>
+            </div>
+
+            <!-- Tips -->
+            <div class="test-section">
+                <h2><span class="emoji">💡</span> Troubleshooting Tips</h2>
+                <ul style="margin-left: 20px; color: #6b7280; font-size: 14px; line-height: 1.8;">
+                    <li>Make sure the extension is enabled in the popup</li>
+                    <li>Check that the volume slider is not at 0%</li>
+                    <li>Open the browser console (F12) to check for errors</li>
+                    <li>Try the "Test Sound" button to verify audio works</li>
+                    <li>The extension works on most websites - some may have restrictions</li>
+                    <li>The extension does NOT work in the browser address bar (security restriction)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                🎹 Keyboard Sounds Extension Test Page<br>
+                Start typing above to test the sounds!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function testSound() {
+            chrome.runtime.sendMessage({
+                action: 'playSound',
+                soundName: 'keypress'
+            }, (response) => {
+                showStatus();
+            });
+        }
+
+        function showStatus() {
+            const statusBox = document.getElementById('statusBox');
+            statusBox.classList.add('show');
+            setTimeout(() => {
+                statusBox.classList.remove('show');
+            }, 3000);
+        }
+
+        // Optional: Log when user types in any field
+        document.addEventListener('keypress', (e) => {
+            if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || 
+                e.target.contentEditable === 'true') {
+                console.log('Keypress detected in:', e.target.tagName);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Sounds - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🎹 Keyboard Sounds</h1>
+                <p class="subtitle">Customize your typing experience</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Quick Test Section -->
+            <section class="card">
+                <h2 class="card-title">🔊 Preview Sound</h2>
+                <p class="card-description">Test the keyboard sound before enabling it</p>
+                <button id="testButton" class="test-button-large">
+                    <span class="play-icon">▶</span> Play Test Sound
+                </button>
+            </section>
+
+            <!-- General Settings -->
+            <section class="card">
+                <h2 class="card-title">⚙️ General Settings</h2>
+
+                <div class="setting-item">
+                    <div class="setting-header">
+                        <label for="enableToggle" class="setting-label">Enable Keyboard Sounds</label>
+                        <p class="setting-description">Turn sounds on or off globally</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enableToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="setting-item">
+                    <label class="setting-label">Volume Level</label>
+                    <p class="setting-description">Adjust how loud the keyboard sounds are</p>
+                    <div class="volume-control-large">
+                        <span>🔇</span>
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50" class="slider-large">
+                        <span>🔊</span>
+                    </div>
+                    <p class="volume-display-large">Volume: <strong id="volumeValue">50%</strong></p>
+                </div>
+            </section>
+
+            <!-- Sound Packs (Future Feature) -->
+            <section class="card">
+                <h2 class="card-title">🎵 Sound Packs</h2>
+                <p class="card-description">More sounds coming soon!</p>
+                <div class="sound-pack-grid">
+                    <div class="sound-pack-item active">
+                        <div class="sound-pack-icon">⌨️</div>
+                        <div class="sound-pack-name">Default</div>
+                        <div class="sound-pack-status">Current</div>
+                    </div>
+                    <div class="sound-pack-item disabled">
+                        <div class="sound-pack-icon">🔧</div>
+                        <div class="sound-pack-name">Coming Soon</div>
+                        <div class="sound-pack-status">Locked</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Settings -->
+            <section class="card">
+                <h2 class="card-title">🚀 Advanced</h2>
+
+                <div class="setting-item">
+                    <div class="setting-header">
+                        <label for="minLatency" class="setting-label">Minimize Latency</label>
+                        <p class="setting-description">Optimize for faster sound playback</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="minLatency" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="card info-card">
+                <h3 class="info-title">💡 Did you know?</h3>
+                <p class="info-text">
+                    This extension uses Web Audio API to play sounds silently in the background.
+                    No audio indicator will appear in your browser tab!
+                </p>
+            </section>
+
+            <!-- Footer Actions -->
+            <div class="footer">
+                <button id="resetButton" class="reset-btn">↺ Reset to Defaults</button>
+                <p id="statusMessage" class="status-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

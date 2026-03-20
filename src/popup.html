@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Sounds</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🎹 Keyboard Sounds</h1>
+                <p class="subtitle">Click to hear a preview</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Test Sound Button -->
+            <div class="test-section">
+                <button id="testButton" class="test-button" title="Click to test the keyboard sound">
+                    <span class="play-icon">▶</span>
+                    <span class="button-text">Test Sound</span>
+                </button>
+            </div>
+
+            <!-- Enable/Disable Toggle -->
+            <div class="control-section">
+                <div class="control-row">
+                    <div class="control-info">
+                        <label for="enableToggle" class="control-label">Enable Sounds</label>
+                        <p class="control-description">Play sounds when typing</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enableToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="control-section">
+                <label class="control-label">Volume</label>
+                <div class="volume-wrapper">
+                    <span class="volume-icon">🔇</span>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+                    <span class="volume-icon">🔊</span>
+                </div>
+                <p class="volume-display">
+                    <strong id="volumeValue">50%</strong>
+                </p>
+            </div>
+
+            <!-- Status Indicator -->
+            <div class="status-bar">
+                <p id="statusText" class="status-text">✅ Ready</p>
+            </div>
+
+            <!-- Settings Link -->
+            <div class="footer-section">
+                <a href="#" id="openSettings" class="settings-link">
+                    <span class="gear-icon">⚙️</span>
+                    <span>Full Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
